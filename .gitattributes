@@ -1,0 +1,5 @@
+* text=auto eol=lf
+strategies/*.py -text
+data/*.sqlite3 binary
+arena_v2.py -text
+test_arena_v2.py -text
