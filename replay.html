@@ -28,7 +28,7 @@ function sprite(id,face,lip,blink){const dragon=id<2;
  if(id===3)[shadow,mid,hair,shine,eye,eye2]=['#111532','#193457','#226281','#5dbace','#085dbc','#83ffc8'];
  if(id===5)[shadow,mid,hair,shine,eye,eye2]=['#443977','#6950ad','#a48ee0','#e9c6ff','#6736a8','#e9b8ff'];
  if(id===1){eye='#865fcd';hair='#eeeaff';mid='#b5a6d1'}
- if(id===6)[shadow,mid,hair,shine,eye,eye2]=['#b85b3b','#ed9134','#ffcb55','#fff5ad','#107c93','#73f6e1'];if(id===7)[shadow,mid,hair,shine,eye,eye2]=['#80355a','#d45473','#ff8497','#ffd4c4','#a0374c','#ffbd51'];
+ if(id===6)[shadow,mid,hair,shine,eye,eye2]=['#161327','#352f50','#25203e','#73678f','#c87521','#ffdc59'];if(id===7)[shadow,mid,hair,shine,eye,eye2]=['#80355a','#d45473','#ff8497','#ffd4c4','#a0374c','#ffbd51'];
  function r(x,y,w,h,k){g.fillStyle=k;g.fillRect(x,y,w,h)}
  function p(col,...xy){let q=[];for(let i=0;i<xy.length;i+=2)q.push([xy[i],xy[i+1]]);
  for(let y=0;y<54;y++){let cuts=[];for(let i=0;i<q.length;i++){let [x1,y1]=q[i],[x2,y2]=q[(i+1)%q.length];if((y1<=y&&y2>y)||(y1>y&&y2<=y))cuts.push(Math.round(x1+(y+.0001-y1)*(x2-x1)/(y2-y1)))}
@@ -98,21 +98,29 @@ function sprite(id,face,lip,blink){const dragon=id<2;
 // Two original pixel actors. New hair silhouettes and props built on the diner sprite grid.
 function fresh(id,r,p,sym,ink,hair,mid,shine,shadow){
  if(id===6){
-  // Gold side ponytail, mint shooting-star clasp and sailor scarf.
-  p(ink,12,17,5,21,2,29,0,27,2,16,7,10,3,8,9,5,16,7,19,12);
-  p(mid,11,15,5,20,2,25,4,16,10,10,6,8,12,7,18,11);
-  p(hair,6,16,8,10,12,8,16,10,11,12);r(7,11,2,3,shine);
-  p(ink,19,9,21,5,27,1,36,2,39,6,36,11,34,6,30,6,26,9);
-  p(hair,22,8,26,4,32,3,36,4,37,8,34,5,29,5,26,7);
-  p(mid,10,18,16,12,26,11,18,22,12,25);p(hair,10,19,19,11,29,10,25,15,18,19,20,15,16,20,12,23);
-  p(hair,10,27,12,27,13,40,9,48,6,46,9,42);
-  p(hair,41,27,44,25,46,41,44,47,41,48,42,39);
-  r(42,33,2,5,shine);r(9,37,2,6,shine);
-  p(ink,14,7,17,12,23,12,19,17,21,22,14,19,9,22,9,17,5,12,11,12);
-  p('#24c5b2',14,9,16,13,21,13,17,16,19,20,14,17,11,20,11,16,7,13,12,13);
-  r(13,13,3,3,'#e6fff4');r(37,17,5,1,'#fffbe6');r(38,19,5,1,'#fffbe6');
-  p('#107880',14,45,23,46,27,49,36,44,41,46,33,52,27,50,20,53);
-  r(23,48,7,5,'#66edd6');r(25,50,3,3,shine)
+  // Black cat with independent ear shapes, pink lining, mint ribbon, amber eyes and collar bell.
+  sym(()=>{
+   p(ink,4,22,2,14,3,1,7,0,20,10,17,15,11,20);
+   p('#4a456c',5,19,4,4,7,3,18,11,14,16);
+   p('#241e3b',5,17,5,3,8,5,17,11,13,16);
+   p('#dc89a2',6,16,6,6,14,12,10,14,9,18);
+   p('#ffb5b0',7,12,7,8,11,12,9,13);
+   r(5,4,2,1,'#a199ca');
+   p(ink,5,17,13,22,12,40,17,47,12,52,3,51,6,45,2,47,5,30);
+   p(mid,6,20,12,24,10,40,14,47,7,49,9,44,5,45,7,34);
+   p(hair,7,25,11,23,10,37,7,41,8,33);
+   r(8,31,1,5,'#776b8f');r(9,43,2,3,'#716886');
+   r(11,34,4,1,'#d07874');r(12,36,4,1,'#ef8c86')
+  });
+  p(mid,9,22,11,15,18,9,29,7,36,9,42,15,45,27,38,23,34,18,34,23,31,25,26,22,26,19,21,25,20,21,15,25,15,21,11,28);
+  p(hair,10,22,15,13,25,8,34,10,40,14,43,24,37,20,33,14,32,21,27,19,26,14,23,21,21,23,21,18,15,22,16,17);
+  r(15,14,6,2,'#605a82');r(19,13,5,1,'#9b91bb');r(28,13,3,1,'#81759f');r(32,14,3,1,'#b4a5c9');r(37,16,3,2,'#605984');
+  p(ink,7,15,13,17,18,13,19,21,14,20,10,26,8,25,11,21,6,22);
+  p('#4bd5c9',8,17,13,19,17,15,17,20,13,19,9,24,12,20,8,21);
+  r(12,18,3,3,'#fff297');r(13,18,1,2,'#fff');
+  p(ink,13,45,23,45,27,47,33,45,41,45,40,50,31,52,27,50,21,52,14,50);
+  p('#33bcae',15,46,25,48,20,51,15,49);p('#58e4cd',29,48,39,46,38,49,33,51);
+  r(23,47,8,6,ink);r(24,47,6,5,'#eda943');r(25,47,4,4,'#ffe782');r(25,48,2,1,'#fff');r(26,50,2,2,ink);
  }else{
   // Berry double buns, headphones with two gold LED meters and an asymmetric fringe.
   sym(()=>{
